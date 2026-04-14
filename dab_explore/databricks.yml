@@ -1,0 +1,48 @@
+# This is a Databricks asset bundle definition for dab_explore.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: dab_explore
+  uuid: 5ffb8573-050b-431f-a266-e9bf449f4824
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: dbc-1d1e973c-92e7.cloud.databricks.com
+    variables:
+      catalog: dab_catalog
+      schema: dev
+    permissions:
+      - group_name: admins
+        level : CAN_MANAGE
+    presets:
+      name_prefix: ${workspace.current_user.short_name}
+      source_linked_deployment : false
+  
+  prod:
+    mode: production
+    workspace:
+      host: dbc-1d1e973c-92e7.cloud.databricks.com
+      # We explicitly deploy to /Workspace/Users/cavlalithchandra2k@gmail.com to make sure we only have a single copy.
+      root_path: /Workspace/PROD/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: dab_catalog
+      schema: prod
+    permissions:
+      - user_name: cavlalithchandra2k@gmail.com
+        level: CAN_MANAGE
+      - group_name: admins
+        level : CAN_RUN

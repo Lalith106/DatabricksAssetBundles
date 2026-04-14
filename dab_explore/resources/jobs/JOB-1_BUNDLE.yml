@@ -1,0 +1,12 @@
+resources:
+  jobs:
+    JOB_1_BUNDLE:
+      name: JOB-1_BUNDLE
+      tasks:
+        - task_key: test_task
+          notebook_task:
+            notebook_path: /../../src/Notebooks/data_ingestion
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
